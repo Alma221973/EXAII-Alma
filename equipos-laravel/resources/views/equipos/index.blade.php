@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('contenido')
@@ -38,6 +37,18 @@
                     <a href="{{ route('equipos.edit', $equipo->id) }}">
                         Editar
                     </a>
+
+                    <form method="POST"
+                          action="{{ route('equipos.destroy', $equipo->id) }}"
+                          onsubmit="return confirm('¿Está seguro de eliminar este equipo?');">
+
+                        @csrf
+                        @method('DELETE')
+
+                        <button type="submit">
+                            Eliminar
+                        </button>
+                    </form>
                 </td>
             </tr>
         @empty
