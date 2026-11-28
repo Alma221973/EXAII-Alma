@@ -4,6 +4,12 @@
 
 <h1>Equipos registrados</h1>
 
+<p>
+    <a href="{{ route('equipos.create') }}">
+        Crear equipo
+    </a>
+</p>
+
 <table border="1" cellpadding="8">
     <thead>
         <tr>
