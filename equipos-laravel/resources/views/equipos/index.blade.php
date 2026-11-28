@@ -1,0 +1,43 @@
+@extends('layouts.app')
+
+@section('contenido')
+
+<h1>Equipos registrados</h1>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Fecha de adquisición</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @forelse ($equipos as $equipo)
+            <tr>
+                <td>{{ $equipo->id }}</td>
+                <td>{{ $equipo->codigo }}</td>
+                <td>{{ $equipo->nombre }}</td>
+                <td>{{ $equipo->marca }}</td>
+                <td>{{ $equipo->fecha_adquisicion }}</td>
+                <td>{{ $equipo->estado }}</td>
+                <td>
+                    Acciones disponibles próximamente
+                </td>
+            </tr>
+        @empty
+            <tr>
+                <td colspan="7">
+                    No hay equipos registrados.
+                </td>
+            </tr>
+        @endforelse
+    </tbody>
+</table>
+
+@endsection
