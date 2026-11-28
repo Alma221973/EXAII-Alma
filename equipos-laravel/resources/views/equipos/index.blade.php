@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('contenido')
@@ -31,9 +32,12 @@
                 <td>{{ $equipo->nombre }}</td>
                 <td>{{ $equipo->marca }}</td>
                 <td>{{ $equipo->fecha_adquisicion }}</td>
-                <td>{{ $equipo->estado }}</td>
+                <td>{{ ucfirst($equipo->estado) }}</td>
+
                 <td>
-                    Acciones disponibles próximamente
+                    <a href="{{ route('equipos.edit', $equipo->id) }}">
+                        Editar
+                    </a>
                 </td>
             </tr>
         @empty
